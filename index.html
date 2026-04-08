@@ -13,9 +13,7 @@
   --serif:'DM Serif Display',serif;--sans:'Outfit',sans-serif;
 }
 html,body{height:100%;font-family:var(--sans);background:var(--bg);color:var(--ink);}
-.app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 0 20px;}
-
-/* header */
+.app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 0 24px;}
 .hd{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 0;}
 .logo{font-family:var(--serif);font-size:26px;}
 .hd-r{display:flex;align-items:center;gap:10px;}
@@ -26,49 +24,9 @@ html,body{height:100%;font-family:var(--sans);background:var(--bg);color:var(--i
 .prog-bar{height:3px;background:rgba(0,0,0,.08);margin:10px 20px 0;border-radius:2px;}
 .prog-fill{height:100%;background:var(--ink);border-radius:2px;transition:width .5s;}
 
-/* card area */
+/* ─ card area ─ */
 .card-area{flex:1;display:flex;align-items:center;justify-content:center;padding:14px 20px 8px;}
 .book-card{width:100%;background:var(--white);border-radius:24px;overflow:hidden;box-shadow:0 10px 48px rgba(0,0,0,.12);border:1px solid rgba(0,0,0,.04);position:relative;}
-
-/* cover */
-.cover-wrap{width:100%;height:340px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
-.cover-img{
-  max-width:100%;max-height:100%;
-  width:auto;height:100%;
-  object-fit:contain;
-  display:block;
-  transition:opacity .4s;
-}
-.cover-fallback{
-  position:absolute;inset:0;
-  display:none;
-  align-items:center;justify-content:center;flex-direction:column;gap:10px;
-}
-.fb-emoji{font-size:80px;}
-.fb-label{font-size:12px;font-weight:600;color:rgba(0,0,0,.35);text-align:center;padding:0 16px;}
-
-.award-tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);color:#fff;font-size:10px;font-weight:700;padding:5px 11px;border-radius:99px;}
-.genre-tag{position:absolute;top:12px;right:12px;font-size:10px;font-weight:700;padding:5px 12px;border-radius:99px;}
-.saved-bar{position:absolute;bottom:0;left:0;right:0;background:rgba(61,171,107,.9);color:#fff;font-size:12px;font-weight:700;padding:7px;text-align:center;}
-
-/* card body */
-.card-body{padding:20px 22px 18px;}
-.cb-title{font-family:var(--serif);font-size:22px;line-height:1.2;margin-bottom:4px;}
-.cb-author{font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:12px;}
-.cb-desc{font-size:13px;line-height:1.75;color:var(--ink2);margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
-.cb-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
-.cb-pill{font-size:10px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--bg);color:var(--ink2);}
-.cb-mood-lbl{font-size:9px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px;}
-.cb-moods{display:flex;gap:6px;flex-wrap:wrap;}
-.cb-mood{font-size:11px;font-weight:700;padding:5px 11px;border-radius:99px;}
-
-/* hint overlays */
-.hint{position:absolute;inset:0;border-radius:24px;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .1s;z-index:5;font-size:42px;font-weight:900;letter-spacing:.06em;border:5px solid;}
-.hint-p{color:var(--red);border-color:var(--red);background:rgba(224,68,68,.07);}
-.hint-l{color:var(--green);border-color:var(--green);background:rgba(61,171,107,.07);}
-.hint-s{color:var(--gold);border-color:var(--gold);background:rgba(232,160,32,.07);}
-
-/* slide animations */
 .slide-out-l{animation:outL .32s cubic-bezier(.4,0,.6,1) forwards;}
 .slide-out-r{animation:outR .32s cubic-bezier(.4,0,.6,1) forwards;}
 .slide-in{animation:inA .34s cubic-bezier(.22,1,.36,1) forwards;}
@@ -76,7 +34,39 @@ html,body{height:100%;font-family:var(--sans);background:var(--bg);color:var(--i
 @keyframes outR{to{transform:translateX(110%) rotate(10deg);opacity:0;}}
 @keyframes inA{from{transform:scale(.92);opacity:0;}to{transform:scale(1);opacity:1;}}
 
-/* actions */
+/* ─ cover ─ */
+.cover-wrap{width:100%;height:320px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.cover-img{max-width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .4s;}
+.cover-img.loaded{opacity:1;}
+.cover-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;}
+.fb-emoji{font-size:80px;}
+.fb-txt{font-size:12px;font-weight:600;color:rgba(0,0,0,.3);text-align:center;padding:0 20px;}
+.cover-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;}
+.spinner{width:26px;height:26px;border:2.5px solid rgba(0,0,0,.1);border-top-color:rgba(0,0,0,.35);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.spinner-txt{font-size:11px;color:var(--ink3);}
+.award-tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);color:#fff;font-size:10px;font-weight:700;padding:5px 11px;border-radius:99px;}
+.genre-tag{position:absolute;top:12px;right:12px;font-size:10px;font-weight:700;padding:5px 12px;border-radius:99px;}
+.saved-bar{position:absolute;bottom:0;left:0;right:0;background:rgba(61,171,107,.9);color:#fff;font-size:12px;font-weight:700;padding:7px;text-align:center;}
+
+/* ─ hint overlays ─ */
+.hint{position:absolute;inset:0;border-radius:24px;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .1s;z-index:5;font-size:40px;font-weight:900;border:5px solid;}
+.hint-p{color:var(--red);border-color:var(--red);background:rgba(224,68,68,.08);}
+.hint-l{color:var(--green);border-color:var(--green);background:rgba(61,171,107,.08);}
+.hint-s{color:var(--gold);border-color:var(--gold);background:rgba(232,160,32,.08);}
+
+/* ─ card body ─ */
+.card-body{padding:18px 22px 16px;}
+.cb-title{font-family:var(--serif);font-size:22px;line-height:1.2;margin-bottom:4px;}
+.cb-author{font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:12px;}
+.cb-desc{font-size:13px;line-height:1.75;color:var(--ink2);margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+.cb-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.cb-pill{font-size:10px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--bg);color:var(--ink2);}
+.cb-mood-lbl{font-size:9px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+.cb-moods{display:flex;gap:6px;flex-wrap:wrap;}
+.cb-mood{font-size:11px;font-weight:700;padding:5px 11px;border-radius:99px;}
+
+/* ─ actions ─ */
 .actions{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 20px 0;}
 .act{display:flex;flex-direction:column;align-items:center;gap:5px;border:none;background:none;cursor:pointer;}
 .act:hover .circle{transform:scale(1.1);}
@@ -90,24 +80,24 @@ html,body{height:100%;font-family:var(--sans);background:var(--bg);color:var(--i
 .act-lbl{font-size:10px;font-weight:700;color:var(--ink3);}
 .lbl-p{color:var(--red);}.lbl-l{color:var(--green);}
 
-/* done */
-.done{width:100%;background:var(--white);border-radius:24px;padding:52px 28px;text-align:center;box-shadow:0 10px 48px rgba(0,0,0,.1);}
-.done-ic{font-size:64px;margin-bottom:18px;}
+/* ─ done ─ */
+.done{width:100%;background:var(--white);border-radius:24px;padding:48px 28px;text-align:center;box-shadow:0 10px 48px rgba(0,0,0,.1);}
+.done-ic{font-size:64px;margin-bottom:16px;}
 .done-h{font-family:var(--serif);font-size:28px;margin-bottom:8px;}
-.done-p{font-size:13px;color:var(--ink3);line-height:1.7;margin-bottom:24px;}
+.done-p{font-size:13px;color:var(--ink3);line-height:1.7;margin-bottom:22px;white-space:pre-line;}
 .done-btn{padding:14px 30px;border-radius:99px;background:var(--nav);color:#fff;font-family:var(--sans);font-size:14px;font-weight:700;border:none;cursor:pointer;}
 .done-btn:hover{opacity:.8;}
 
-/* shelf modal */
+/* ─ shelf modal ─ */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:100;display:none;align-items:flex-end;justify-content:center;}
 .overlay.open{display:flex;}
-.modal{background:var(--white);border-radius:24px 24px 0 0;width:100%;max-width:560px;max-height:80vh;display:flex;flex-direction:column;animation:slideUp .28s cubic-bezier(.22,1,.36,1);}
+.modal{background:var(--white);border-radius:24px 24px 0 0;width:100%;max-width:560px;max-height:82vh;display:flex;flex-direction:column;animation:slideUp .28s cubic-bezier(.22,1,.36,1);}
 @keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
 .modal-handle{width:36px;height:4px;background:rgba(0,0,0,.12);border-radius:2px;margin:12px auto 0;}
 .modal-head{padding:18px 22px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,.06);}
 .modal-title{font-family:var(--serif);font-size:20px;}
 .modal-x{width:30px;height:30px;border-radius:50%;background:var(--bg);border:none;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-.modal-body{flex:1;overflow-y:auto;padding:14px 18px 24px;}
+.modal-body{flex:1;overflow-y:auto;padding:14px 18px 28px;}
 .modal-body::-webkit-scrollbar{display:none;}
 .shelf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
 .si{border-radius:14px;overflow:hidden;background:var(--white);border:1px solid rgba(0,0,0,.06);box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;transition:transform .15s;}
@@ -115,12 +105,12 @@ html,body{height:100%;font-family:var(--sans);background:var(--bg);color:var(--i
 .si-cover{height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
 .si-cover img{max-width:100%;max-height:100%;object-fit:contain;}
 .si-super{position:absolute;top:4px;right:4px;font-size:13px;}
-.si-body{padding:7px 9px 9px;}
+.si-body{padding:7px 9px 10px;}
 .si-title{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .si-author{font-size:9px;color:var(--ink3);margin-top:2px;}
-.m-empty{padding:40px;text-align:center;color:var(--ink3);}
+.m-empty{padding:48px 20px;text-align:center;color:var(--ink3);}
 
-/* toast */
+/* ─ toast / fly ─ */
 .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--nav);color:#fff;font-size:12px;font-weight:700;padding:11px 22px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:200;box-shadow:0 4px 20px rgba(0,0,0,.22);}
 .toast.on{opacity:1;}
 .fly{position:fixed;pointer-events:none;z-index:300;font-size:30px;animation:flyUp .6s cubic-bezier(.25,.8,.25,1) forwards;}
@@ -147,305 +137,250 @@ html,body{height:100%;font-family:var(--sans);background:var(--bg);color:var(--i
   </div>
 </div>
 
-<div class="overlay" id="overlay" onclick="closeOverlay(event)">
+<div class="overlay" id="overlay" onclick="closeOv(event)">
   <div class="modal">
     <div class="modal-handle"></div>
-    <div class="modal-head"><span class="modal-title">📚 本棚</span><button class="modal-x" onclick="closeShelf()">✕</button></div>
+    <div class="modal-head">
+      <span class="modal-title">📚 本棚</span>
+      <button class="modal-x" onclick="closeShelf()">✕</button>
+    </div>
     <div class="modal-body" id="modal-body"></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ══════════════════════════════════════════
+/* ══════════════════════════════
    BOOK DATA
-   cover: 複数URLを順に試す配列
-   - [0] Open Library (ISBN直リンク)
-   - [1] Google Books thumbnail (zoom=3)
-   - [2] 楽天ブックス / NDL など別ソース
-══════════════════════════════════════════ */
-const BOOKS = [
-  {
-    id:1, asin:'4103549513',
-    title:'成瀬は天下を取りにいく', author:'宮島未奈',
-    genre:'青春小説', gc:'#C5E8DC', gt:'#0F6E56', bg:'#d5ede4', emoji:'🏃',
-    pages:208, year:2023, award:'本屋大賞2024 大賞',
-    desc:'滋賀県大津市を舞台に、我が道を突き進む中学生・成瀬あかりの挑戦を描く。閉店が決まった西武大津店に毎日通い、ローカル番組に映り込もうとする成瀬の信念と友情が眩しい爽快作。',
-    moods:['元気をもらいたい','笑いたい','さわやかに読みたい'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784103549512-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784103549512&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/9512/9784103549512.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4103549513'
-  },
-  {
-    id:2, asin:'4040650476',
-    title:'変な家', author:'雨穴',
-    genre:'ホラー', gc:'#DDD5F3', gt:'#4A3A8A', bg:'#e8e2f8', emoji:'🏚',
-    pages:248, year:2021, award:'2024年ベストセラー1位',
-    desc:'不可解な間取り図から始まるモキュメンタリーホラー。YouTubeで大ヒットした動画の書籍化。なぜこの家には窓のない部屋があるのか？夜は一人で読まないことを推奨。',
-    moods:['ゾクゾクしたい','謎を解きたい','一気読みしたい'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784040650470-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784040650470&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0470/9784040650470.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4040650476'
-  },
-  {
-    id:3, asin:'4065293987',
-    title:'汝、星のごとく', author:'凪良ゆう',
-    genre:'恋愛小説', gc:'#F5C5C5', gt:'#8A2020', bg:'#fce5e5', emoji:'🌟',
-    pages:392, year:2022, award:'本屋大賞2023 大賞',
-    desc:'瀬戸内の島を舞台に、自由を夢見る少年と島に縛られる少女の純愛と葛藤を描く。愛することと自分らしく生きることの間で揺れ動く二人の姿が切なくも美しい。凪良ゆうの代表作。',
-    moods:['感動したい','泣きたい','恋愛に浸りたい'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784065293980-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784065293980&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/3980/9784065293980.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4065293987'
-  },
-  {
-    id:4, asin:'4022515953',
-    title:'傲慢と善良', author:'辻村深月',
-    genre:'恋愛小説', gc:'#F5C5C5', gt:'#8A2020', bg:'#f4efe6', emoji:'💍',
-    pages:352, year:2019, award:'文庫100万部突破',
-    desc:'婚活中の彼女が突然失踪した。「傲慢な人」と「善良な人」、どちらが幸せになれるのか？婚活の本質と現代人の生きづらさを鮮やかに描く話題作。',
-    moods:['深く考えたい','現代社会を感じたい','じっくり読みたい'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784022515957-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784022515957&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/5957/9784022515957.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4022515953'
-  },
-  {
-    id:5, asin:'4046804394',
-    title:'近畿地方のある場所について', author:'背筋',
-    genre:'ホラー', gc:'#DDD5F3', gt:'#4A3A8A', bg:'#e8e2f8', emoji:'👁',
-    pages:296, year:2023, award:'このミス2024 国内1位',
-    desc:'「絶対にネタバレ厳禁」と話題になった静かなホラー。ドキュメンタリー形式の怪談。読む前と後で世界の見え方が変わる不気味さ。SNSで口コミが爆発した問題作。',
-    moods:['ゾクゾクしたい','没入したい','眠れない夜に'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784046804396-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784046804396&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4396/9784046804396.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4046804394'
-  },
-  {
-    id:6, asin:'4065348471',
-    title:'ツミデミック', author:'一穂ミチ',
-    genre:'短編集', gc:'#C8DFF0', gt:'#1A4A7A', bg:'#d8ecf8', emoji:'⚖️',
-    pages:256, year:2024, award:'直木賞2024受賞',
-    desc:'コロナ禍を鋭く切り取った6編の犯罪小説集。「罪」と「パンデミック」を掛け合わせた造語がタイトル。現代社会の歪みから生まれる罪と罰を多角的に描く傑作短編集。',
-    moods:['現代社会を感じたい','深く考えたい','短編を楽しみたい'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784065348475-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784065348475&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8475/9784065348475.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4065348471'
-  },
-  {
-    id:7, asin:'4087464520',
-    title:'地面師たち', author:'新庄耕',
-    genre:'クライム', gc:'#EEF0C0', gt:'#555500', bg:'#f2f4d0', emoji:'🏢',
-    pages:304, year:2023, award:'Netflix実写化',
-    desc:'実在した史上最大の地面師詐欺事件をベースにした犯罪小説。積水ハウスを騙し55億円を詐取した集団の内部を描く。Netflixドラマ化で世界的に話題となった傑作。',
-    moods:['どきどきしたい','一気読みしたい','映像化の原作を読みたい'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784087464528-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784087464528&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/4528/9784087464528.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4087464520'
-  },
-  {
-    id:8, asin:'4101100454',
-    title:'正欲', author:'朝井リョウ',
-    genre:'社会派', gc:'#F5DCCA', gt:'#8A4A1A', bg:'#fae6d4', emoji:'💧',
-    pages:400, year:2021, award:'柴田錬三郎賞受賞',
-    desc:'「多様性」という言葉からこぼれ落ちる人々を描く問題作。「普通」と「正しさ」の暴力性を問う。映画化。20〜30代に圧倒的支持を誇る朝井リョウの代表作。',
-    moods:['深く考えたい','視野を広げたい','衝撃を受けたい'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784101100456-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784101100456&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0456/9784101100456.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4101100454'
-  },
-  {
-    id:9, asin:'4087211738',
-    title:'なぜ働いていると本が読めなくなるのか', author:'三宅香帆',
-    genre:'新書', gc:'#EEF0C0', gt:'#555500', bg:'#f2f4d0', emoji:'📚',
-    pages:288, year:2024, award:'2024年話題作',
-    desc:'労働と読書の歴史を紐解き、現代人がなぜ本を読めなくなったかを分析。「全身全霊で仕事に捧げる文化」が読書を妨げているという鋭い分析。読書好きの社会人が共感した大ヒット作。',
-    moods:['読書について考えたい','サクッと読みたい','学びたい'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784087211733-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784087211733&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1733/9784087211733.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4087211738'
-  },
-  {
-    id:10, asin:'4150316112',
-    title:'同志少女よ、敵を撃て', author:'逢坂冬馬',
-    genre:'戦争小説', gc:'#C5E8DC', gt:'#0F6E56', bg:'#d5ede4', emoji:'🎯',
-    pages:480, year:2021, award:'本屋大賞2022 大賞',
-    desc:'第二次世界大戦のソ連を舞台に女性狙撃手として戦うセラフィマの物語。村を焼かれた少女が戦争の意味を問い続けながら生き抜く。デビュー作で本屋大賞を受賞した傑作。',
-    moods:['スケールの大きな物語を読みたい','感動したい','一気読みしたい'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784150316112-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784150316112&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/6112/9784150316112.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4150316112'
-  },
-  {
-    id:11, asin:'4591167534',
-    title:'クスノキの番人', author:'東野圭吾',
-    genre:'ミステリ', gc:'#C8DFF0', gt:'#1A4A7A', bg:'#d8ecf8', emoji:'🌳',
-    pages:392, year:2020, award:'東野圭吾長編',
-    desc:'神秘的な楠木を守る「番人」になった元受刑者の青年。楠木に祈りを捧げる人々の願いとは何か？東野圭吾が描く家族・再生・奇跡の感動長編。',
-    moods:['温かい気持ちになりたい','ミステリが好き','東野圭吾が好き'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784591167534-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784591167534&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/7534/9784591167534.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4591167534'
-  },
-  {
-    id:12, asin:'4062211718',
-    title:'成瀬は信じた道をいく', author:'宮島未奈',
-    genre:'青春小説', gc:'#C5E8DC', gt:'#0F6E56', bg:'#d5ede4', emoji:'🏆',
-    pages:272, year:2024, award:'シリーズ第2弾',
-    desc:'本屋大賞受賞作の待望の続編。成長した成瀬あかりが新たな仲間たちと巻き起こす痛快な青春劇。前作を読んでいなくても楽しめるが、読んでいるとさらに感動が増す。',
-    moods:['元気をもらいたい','続きが気になる','さわやかに読みたい'],
-    covers:[
-      'https://covers.openlibrary.org/b/isbn/9784062211710-L.jpg',
-      'https://books.google.com/books/content?vid=ISBN9784062211710&printsec=frontcover&img=1&zoom=3',
-      'https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1710/9784062211710.jpg',
-    ],
-    amazon:'https://www.amazon.co.jp/dp/4062211718'
-  },
+   covers: 試す順のURL配列
+   - Google Books content API (CORSなし、画像直リンク)
+   - Open Library
+   - 楽天ブックスCDN
+══════════════════════════════ */
+const BOOKS=[
+  {id:1,title:'成瀬は天下を取りにいく',author:'宮島未奈',
+   genre:'青春小説',gc:'#C5E8DC',gt:'#0F6E56',bg:'#d5ede4',emoji:'🏃',
+   pages:208,year:2023,award:'本屋大賞2024 大賞',
+   desc:'滋賀県大津市を舞台に、我が道を突き進む中学生・成瀬あかりの挑戦を描く。閉店が決まった西武大津店に毎日通い、ローカル番組に映り込もうとする成瀬の信念と友情が眩しい爽快作。',
+   moods:['元気をもらいたい','笑いたい','さわやかに読みたい'],
+   amazon:'https://www.amazon.co.jp/dp/4103549513',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784103549512&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784103549512',
+     'https://covers.openlibrary.org/b/isbn/9784103549512-L.jpg',
+   ]},
+  {id:2,title:'変な家',author:'雨穴',
+   genre:'ホラー',gc:'#DDD5F3',gt:'#4A3A8A',bg:'#e8e2f8',emoji:'🏚',
+   pages:248,year:2021,award:'2024年ベストセラー1位',
+   desc:'不可解な間取り図から始まるモキュメンタリーホラー。YouTubeで大ヒットした動画の書籍化。なぜこの家には窓のない部屋があるのか？夜は一人で読まないことを推奨。',
+   moods:['ゾクゾクしたい','謎を解きたい','一気読みしたい'],
+   amazon:'https://www.amazon.co.jp/dp/4040650476',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784040650470&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784040650470',
+     'https://covers.openlibrary.org/b/isbn/9784040650470-L.jpg',
+   ]},
+  {id:3,title:'汝、星のごとく',author:'凪良ゆう',
+   genre:'恋愛小説',gc:'#F5C5C5',gt:'#8A2020',bg:'#fce5e5',emoji:'🌟',
+   pages:392,year:2022,award:'本屋大賞2023 大賞',
+   desc:'瀬戸内の島を舞台に、自由を夢見る少年と島に縛られる少女の純愛と葛藤を描く。愛することと自分らしく生きることの間で揺れ動く二人の姿が切なくも美しい。凪良ゆうの代表作。',
+   moods:['感動したい','泣きたい','恋愛に浸りたい'],
+   amazon:'https://www.amazon.co.jp/dp/4065293987',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784065293980&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784065293980',
+     'https://covers.openlibrary.org/b/isbn/9784065293980-L.jpg',
+   ]},
+  {id:4,title:'傲慢と善良',author:'辻村深月',
+   genre:'恋愛小説',gc:'#F5C5C5',gt:'#8A2020',bg:'#f4efe6',emoji:'💍',
+   pages:352,year:2019,award:'文庫100万部突破',
+   desc:'婚活中の彼女が突然失踪した。「傲慢な人」と「善良な人」、どちらが幸せになれるのか？婚活の本質と現代人の生きづらさを鮮やかに描く話題作。',
+   moods:['深く考えたい','現代社会を感じたい','じっくり読みたい'],
+   amazon:'https://www.amazon.co.jp/dp/4022515953',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784022515957&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784022515957',
+     'https://covers.openlibrary.org/b/isbn/9784022515957-L.jpg',
+   ]},
+  {id:5,title:'近畿地方のある場所について',author:'背筋',
+   genre:'ホラー',gc:'#DDD5F3',gt:'#4A3A8A',bg:'#e8e2f8',emoji:'👁',
+   pages:296,year:2023,award:'このミス2024 国内1位',
+   desc:'「絶対にネタバレ厳禁」と話題になった静かなホラー。ドキュメンタリー形式の怪談。読む前と後で世界の見え方が変わる不気味さ。SNSで口コミが爆発した問題作。',
+   moods:['ゾクゾクしたい','没入したい','眠れない夜に'],
+   amazon:'https://www.amazon.co.jp/dp/4046804394',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784046804396&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784046804396',
+     'https://covers.openlibrary.org/b/isbn/9784046804396-L.jpg',
+   ]},
+  {id:6,title:'ツミデミック',author:'一穂ミチ',
+   genre:'短編集',gc:'#C8DFF0',gt:'#1A4A7A',bg:'#d8ecf8',emoji:'⚖️',
+   pages:256,year:2024,award:'直木賞2024受賞',
+   desc:'コロナ禍を鋭く切り取った6編の犯罪小説集。「罪」と「パンデミック」を掛け合わせた造語がタイトル。現代社会の歪みから生まれる罪と罰を多角的に描く傑作短編集。',
+   moods:['現代社会を感じたい','深く考えたい','短編を楽しみたい'],
+   amazon:'https://www.amazon.co.jp/dp/4065348471',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784065348475&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784065348475',
+     'https://covers.openlibrary.org/b/isbn/9784065348475-L.jpg',
+   ]},
+  {id:7,title:'地面師たち',author:'新庄耕',
+   genre:'クライム',gc:'#EEF0C0',gt:'#555500',bg:'#f2f4d0',emoji:'🏢',
+   pages:304,year:2023,award:'Netflix実写化',
+   desc:'実在した史上最大の地面師詐欺事件をベースにした犯罪小説。積水ハウスを騙し55億円を詐取した集団の内部を描く。Netflixドラマ化で世界的に話題となった傑作。',
+   moods:['どきどきしたい','一気読みしたい','映像化の原作を読みたい'],
+   amazon:'https://www.amazon.co.jp/dp/4087464520',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784087464528&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784087464528',
+     'https://covers.openlibrary.org/b/isbn/9784087464528-L.jpg',
+   ]},
+  {id:8,title:'正欲',author:'朝井リョウ',
+   genre:'社会派',gc:'#F5DCCA',gt:'#8A4A1A',bg:'#fae6d4',emoji:'💧',
+   pages:400,year:2021,award:'柴田錬三郎賞受賞',
+   desc:'「多様性」という言葉からこぼれ落ちる人々を描く問題作。「普通」と「正しさ」の暴力性を問う。映画化。20〜30代に圧倒的支持を誇る朝井リョウの代表作。',
+   moods:['深く考えたい','視野を広げたい','衝撃を受けたい'],
+   amazon:'https://www.amazon.co.jp/dp/4101100454',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784101100456&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784101100456',
+     'https://covers.openlibrary.org/b/isbn/9784101100456-L.jpg',
+   ]},
+  {id:9,title:'なぜ働いていると本が読めなくなるのか',author:'三宅香帆',
+   genre:'新書',gc:'#EEF0C0',gt:'#555500',bg:'#f2f4d0',emoji:'📚',
+   pages:288,year:2024,award:'2024年話題作',
+   desc:'労働と読書の歴史を紐解き、現代人がなぜ本を読めなくなったかを分析。「全身全霊で仕事に捧げる文化」が読書を妨げているという鋭い分析。読書好きの社会人が共感した大ヒット作。',
+   moods:['読書について考えたい','サクッと読みたい','学びたい'],
+   amazon:'https://www.amazon.co.jp/dp/4087211738',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784087211733&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784087211733',
+     'https://covers.openlibrary.org/b/isbn/9784087211733-L.jpg',
+   ]},
+  {id:10,title:'同志少女よ、敵を撃て',author:'逢坂冬馬',
+   genre:'戦争小説',gc:'#C5E8DC',gt:'#0F6E56',bg:'#d5ede4',emoji:'🎯',
+   pages:480,year:2021,award:'本屋大賞2022 大賞',
+   desc:'第二次世界大戦のソ連を舞台に女性狙撃手として戦うセラフィマの物語。村を焼かれた少女が戦争の意味を問い続けながら生き抜く。デビュー作で本屋大賞を受賞した傑作。',
+   moods:['スケールの大きな物語を読みたい','感動したい','一気読みしたい'],
+   amazon:'https://www.amazon.co.jp/dp/4150316112',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784150316112&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784150316112',
+     'https://covers.openlibrary.org/b/isbn/9784150316112-L.jpg',
+   ]},
+  {id:11,title:'クスノキの番人',author:'東野圭吾',
+   genre:'ミステリ',gc:'#C8DFF0',gt:'#1A4A7A',bg:'#d8ecf8',emoji:'🌳',
+   pages:392,year:2020,award:'東野圭吾長編',
+   desc:'神秘的な楠木を守る「番人」になった元受刑者の青年。楠木に祈りを捧げる人々の願いとは何か？東野圭吾が描く家族・再生・奇跡の感動長編。',
+   moods:['温かい気持ちになりたい','ミステリが好き','東野圭吾が好き'],
+   amazon:'https://www.amazon.co.jp/dp/4591167534',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784591167534&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784591167534',
+     'https://covers.openlibrary.org/b/isbn/9784591167534-L.jpg',
+   ]},
+  {id:12,title:'成瀬は信じた道をいく',author:'宮島未奈',
+   genre:'青春小説',gc:'#C5E8DC',gt:'#0F6E56',bg:'#d5ede4',emoji:'🏆',
+   pages:272,year:2024,award:'シリーズ第2弾',
+   desc:'本屋大賞受賞作の待望の続編。成長した成瀬あかりが新たな仲間たちと巻き起こす痛快な青春劇。前作を読んでいなくても楽しめるが、読んでいるとさらに感動が増す。',
+   moods:['元気をもらいたい','続きが気になる','さわやかに読みたい'],
+   amazon:'https://www.amazon.co.jp/dp/4062211718',
+   covers:[
+     'https://books.google.com/books/content?vid=ISBN9784062211710&printsec=frontcover&img=1&zoom=3&source=gbs_api',
+     'https://ndlsearch.ndl.go.jp/thumbnail/9784062211710',
+     'https://covers.openlibrary.org/b/isbn/9784062211710-L.jpg',
+   ]},
 ];
 
 const MOOD_COLORS=['#C5E8DC','#F5DCCA','#DDD5F3','#C8DFF0','#EEF0C0','#F5C5C5'];
 
-/* ══ cover waterfall loader ══ */
-const coverResolved = {}; // id -> url | 'fail'
+/* ── cover waterfall ── */
+const resolved={};// id -> url | 'fail'
 
-function loadCoverWaterfall(b) {
-  if (coverResolved[b.id] !== undefined) return;
-  coverResolved[b.id] = 'loading';
-  tryUrl(b, 0);
+function loadCover(b){
+  if(resolved[b.id]!==undefined)return;
+  resolved[b.id]='loading';
+  tryNext(b,0);
 }
 
-function tryUrl(b, idx) {
-  if (idx >= b.covers.length) {
-    coverResolved[b.id] = 'fail';
-    if (queue[0]?.id === b.id) render();
-    return;
+function tryNext(b,i){
+  if(i>=b.covers.length){resolved[b.id]='fail';refreshIfCurrent(b.id);return;}
+  const url=b.covers[i];
+  const img=new Image();
+  img.onload=()=>{
+    if(img.naturalWidth<20||img.naturalHeight<20){tryNext(b,i+1);return;}
+    resolved[b.id]=url;
+    refreshIfCurrent(b.id);
+  };
+  img.onerror=()=>tryNext(b,i+1);
+  img.src=url;
+}
+
+function refreshIfCurrent(id){
+  if(queue[0]?.id!==id)return;
+  const wrap=document.querySelector('.cover-wrap');
+  if(!wrap)return;
+  const loading=wrap.querySelector('.cover-loading');
+  const fb=wrap.querySelector('.cover-fb');
+  let img=wrap.querySelector('.cover-img');
+  const url=resolved[id];
+  if(url&&url!=='fail'){
+    if(loading)loading.remove();
+    if(!img){img=document.createElement('img');img.className='cover-img';wrap.insertBefore(img,wrap.firstChild);}
+    img.onload=()=>{img.classList.add('loaded');if(fb)fb.style.display='none';};
+    img.onerror=()=>{img.style.display='none';if(fb)fb.style.display='flex';};
+    img.src=url;
+  } else if(url==='fail'){
+    if(loading)loading.remove();
+    if(img)img.style.display='none';
+    if(fb)fb.style.display='flex';
   }
-  const url = b.covers[idx];
-  const img = new Image();
-  img.onload = () => {
-    // Open Library returns 1×1 gif for missing covers
-    if (img.naturalWidth < 20 || img.naturalHeight < 20) {
-      tryUrl(b, idx + 1);
-    } else {
-      coverResolved[b.id] = url;
-      if (queue[0]?.id === b.id) refreshCover(url);
-    }
-  };
-  img.onerror = () => tryUrl(b, idx + 1);
-  img.src = url;
 }
 
-function refreshCover(url) {
-  const wrap = document.querySelector('.cover-wrap');
-  if (!wrap) return;
-  let img = wrap.querySelector('.cover-img');
-  const fb = wrap.querySelector('.cover-fallback');
-  if (!img) {
-    img = new Image();
-    img.className = 'cover-img';
-    wrap.insertBefore(img, wrap.firstChild);
-  }
-  img.style.opacity = '0';
-  img.onload = () => {
-    img.style.opacity = '1';
-    if (fb) fb.style.display = 'none';
-  };
-  img.onerror = () => {
-    img.style.display = 'none';
-    if (fb) fb.style.display = 'flex';
-  };
-  img.src = url;
-}
+/* ── state ── */
+let queue=[...BOOKS];
+let history=[];
+let shelf=JSON.parse(localStorage.getItem('tsumu_shelf')||'[]');
+let animating=false;
 
-/* ══ state ══ */
-let queue = [...BOOKS];
-let history = [];
-let shelf = JSON.parse(localStorage.getItem('tsumu5_shelf') || '[]');
-let animating = false;
-
-function render(anim) {
+function render(anim){
   updateProgress();
-  const area = document.getElementById('card-area');
-  const actions = document.getElementById('actions');
-  const b = queue[0];
-  if (!b) {
-    area.innerHTML = makeDone();
-    actions.style.display = 'none';
-    return;
-  }
-  actions.style.display = 'flex';
-  const isSaved = !!shelf.find(s => s.id === b.id);
-  const resolved = coverResolved[b.id];
+  const area=document.getElementById('card-area');
+  const actions=document.getElementById('actions');
+  const b=queue[0];
+  if(!b){area.innerHTML=makeDone();actions.style.display='none';return;}
+  actions.style.display='flex';
+  const isSaved=!!shelf.find(s=>s.id===b.id);
+  const res=resolved[b.id];
+  loadCover(b);
+  if(queue[1])loadCover(queue[1]);
+  if(queue[2])loadCover(queue[2]);
 
   let coverInner;
-  if (!resolved || resolved === 'loading') {
-    // show fallback while loading, start load
-    loadCoverWaterfall(b);
-    coverInner = `
-      <div class="cover-fallback" style="display:flex;background:${b.bg}">
-        <span class="fb-emoji">${b.emoji}</span>
-        <span class="fb-label">表紙を読み込み中…</span>
-      </div>`;
-  } else if (resolved === 'fail') {
-    coverInner = `
-      <div class="cover-fallback" style="display:flex;background:${b.bg}">
-        <span class="fb-emoji">${b.emoji}</span>
-        <span class="fb-label">${b.title}</span>
-      </div>`;
-  } else {
-    coverInner = `
-      <img class="cover-img" src="${resolved}" alt="${b.title}"
-        onload="this.style.opacity='1';const fb=this.nextElementSibling;if(fb)fb.style.display='none';"
-        onerror="this.style.display='none';const fb=this.nextElementSibling;if(fb)fb.style.display='flex';"
-        style="opacity:0">
-      <div class="cover-fallback" style="display:none;background:${b.bg}">
-        <span class="fb-emoji">${b.emoji}</span>
-        <span class="fb-label">${b.title}</span>
-      </div>`;
+  if(!res||res==='loading'){
+    coverInner=`
+      <div class="cover-loading"><div class="spinner"></div><span class="spinner-txt">表紙を読み込み中…</span></div>
+      <div class="cover-fb" style="display:none;background:${b.bg}"><span class="fb-emoji">${b.emoji}</span><span class="fb-txt">${b.title}</span></div>`;
+  }else if(res==='fail'){
+    coverInner=`<div class="cover-fb" style="display:flex;background:${b.bg}"><span class="fb-emoji">${b.emoji}</span><span class="fb-txt">${b.title}</span></div>`;
+  }else{
+    coverInner=`
+      <img class="cover-img" src="${res}" alt="${b.title}"
+        onload="this.classList.add('loaded');const f=this.nextElementSibling;if(f)f.style.display='none';"
+        onerror="this.style.display='none';const f=this.nextElementSibling;if(f)f.style.display='flex';">
+      <div class="cover-fb" style="display:none;background:${b.bg}"><span class="fb-emoji">${b.emoji}</span><span class="fb-txt">${b.title}</span></div>`;
   }
 
-  area.innerHTML = `
-    <div class="book-card${anim ? ' slide-in' : ''}" id="book-card">
+  area.innerHTML=`
+    <div class="book-card${anim?' slide-in':''}" id="book-card">
       <div class="hint hint-p" id="h-p">PASS</div>
       <div class="hint hint-l" id="h-l">LIKE ♥</div>
       <div class="hint hint-s" id="h-s">⭐ SUPER</div>
       <div class="cover-wrap" style="background:${b.bg}">
         ${coverInner}
-        ${b.award ? `<div class="award-tag">🏆 ${b.award}</div>` : ''}
+        ${b.award?`<div class="award-tag">🏆 ${b.award}</div>`:''}
         <div class="genre-tag" style="background:${b.gc};color:${b.gt}">${b.genre}</div>
-        ${isSaved ? '<div class="saved-bar">✓ 本棚に保存済み</div>' : ''}
+        ${isSaved?'<div class="saved-bar">✓ 本棚に保存済み</div>':''}
       </div>
       <div class="card-body">
         <div class="cb-title">${b.title}</div>
@@ -460,131 +395,110 @@ function render(anim) {
         <div class="cb-moods">${b.moods.map((m,i)=>`<span class="cb-mood" style="background:${MOOD_COLORS[i%MOOD_COLORS.length]};color:rgba(0,0,0,.6)">${m}</span>`).join('')}</div>
       </div>
     </div>`;
-
-  // preload next
-  if (queue[1]) loadCoverWaterfall(queue[1]);
-  if (queue[2]) loadCoverWaterfall(queue[2]);
 }
 
-function makeDone() {
-  const n = shelf.length;
+function makeDone(){
+  const n=shelf.length;
   return `<div class="done">
     <div class="done-ic">🎉</div>
     <div class="done-h">全部チェックした！</div>
-    <div class="done-p">${n>0?`${n}冊を本棚にためたよ！<br>📚 本棚ボタンで確認しよう。`:'もう一度チャレンジしてみよう。'}</div>
+    <div class="done-p">${n>0?`${n}冊を本棚にためたよ！\n📚 本棚ボタンで確認しよう。`:'気になる本はなかったかな？\nもう一度チャレンジしてみよう。'}</div>
     <button class="done-btn" onclick="restart()">🔄 もう一度</button>
   </div>`;
 }
 
-function updateProgress() {
-  const done = BOOKS.length - queue.length;
-  document.getElementById('prog-fill').style.width = Math.round(done/BOOKS.length*100)+'%';
-  document.getElementById('prog-txt').textContent = `${done} / ${BOOKS.length}`;
-  document.getElementById('sbadge').textContent = shelf.length;
+function updateProgress(){
+  const done=BOOKS.length-queue.length;
+  document.getElementById('prog-fill').style.width=Math.round(done/BOOKS.length*100)+'%';
+  document.getElementById('prog-txt').textContent=`${done} / ${BOOKS.length}`;
+  document.getElementById('sbadge').textContent=shelf.length;
 }
 
-/* ══ votes ══ */
-function vote(type) {
-  if (animating || !queue[0]) return;
-  const b = queue[0]; animating = true;
-  const hm = {pass:'h-p',like:'h-l',super:'h-s'};
-  const h = document.getElementById(hm[type]);
-  if (h) h.style.opacity = '1';
-  const card = document.getElementById('book-card');
-  if (card) card.classList.add(type==='pass'?'slide-out-l':'slide-out-r');
-  setTimeout(() => {
+/* ── vote ── */
+function vote(type){
+  if(animating||!queue[0])return;
+  const b=queue[0];animating=true;
+  const hm={pass:'h-p',like:'h-l',super:'h-s'};
+  const h=document.getElementById(hm[type]);if(h)h.style.opacity='1';
+  const card=document.getElementById('book-card');
+  if(card)card.classList.add(type==='pass'?'slide-out-l':'slide-out-r');
+  setTimeout(()=>{
     history.push({book:b,type});
     queue.shift();
-    if (type !== 'pass') {
-      if (!shelf.find(s=>s.id===b.id)) {
+    if(type!=='pass'){
+      if(!shelf.find(s=>s.id===b.id)){
         shelf.unshift({...b,type,savedAt:Date.now()});
-        localStorage.setItem('tsumu5_shelf',JSON.stringify(shelf));
+        localStorage.setItem('tsumu_shelf',JSON.stringify(shelf));
       }
-      showFly(type==='super'?'⭐':'♥', type==='super'?'#E8A020':'#3DAB6B');
+      showFly(type==='super'?'⭐':'♥',type==='super'?'#E8A020':'#3DAB6B');
       showToast(type==='super'?`⭐「${b.title}」を絶対読むリストに！`:`♥「${b.title}」を本棚にためた！`);
-    } else {
-      showToast(`「${b.title}」をスキップ`);
-    }
-    render(true); animating = false;
-  }, 300);
+    }else{showToast(`「${b.title}」をスキップ`);}
+    render(true);animating=false;
+  },300);
 }
 
-function undo() {
-  if (animating || !history.length) { showToast('戻れる履歴がありません'); return; }
-  const last = history.pop();
+function undo(){
+  if(animating||!history.length){showToast('戻れる履歴がありません');return;}
+  const last=history.pop();
   queue.unshift(last.book);
-  if (last.type !== 'pass') {
-    shelf = shelf.filter(s => s.id !== last.book.id);
-    localStorage.setItem('tsumu5_shelf',JSON.stringify(shelf));
+  if(last.type!=='pass'){
+    shelf=shelf.filter(s=>s.id!==last.book.id);
+    localStorage.setItem('tsumu_shelf',JSON.stringify(shelf));
   }
   showToast(`「${last.book.title}」に戻りました`);
   render(true);
 }
 
-function openAmazon() {
-  const b = queue[0];
-  if (b) window.open(b.amazon,'_blank','noopener');
-}
-
-function restart() {
-  queue = [...BOOKS]; history = [];
-  document.getElementById('actions').style.display = 'flex';
-  render(true);
-}
-
+function openAmazon(){const b=queue[0];if(b)window.open(b.amazon,'_blank','noopener');}
+function restart(){queue=[...BOOKS];history=[];document.getElementById('actions').style.display='flex';render(true);}
 function sh(t){if(!queue[0])return;const m={p:'h-p',l:'h-l',s:'h-s'};const e=document.getElementById(m[t]);if(e)e.style.opacity='.75';}
 function hh(t){const m={p:'h-p',l:'h-l',s:'h-s'};const e=document.getElementById(m[t]);if(e)e.style.opacity='0';}
 
-/* ══ shelf ══ */
-function openShelf(){renderShelfModal();document.getElementById('overlay').classList.add('open');}
+/* ── shelf ── */
+function openShelf(){renderShelf();document.getElementById('overlay').classList.add('open');}
 function closeShelf(){document.getElementById('overlay').classList.remove('open');}
-function closeOverlay(e){if(e.target===document.getElementById('overlay'))closeShelf();}
+function closeOv(e){if(e.target===document.getElementById('overlay'))closeShelf();}
 
-function renderShelfModal() {
-  document.getElementById('sbadge').textContent = shelf.length;
-  const body = document.getElementById('modal-body');
-  if (!shelf.length) {
-    body.innerHTML = `<div class="m-empty"><div style="font-size:44px;margin-bottom:10px">📭</div><div style="font-size:14px;font-weight:600">本棚がまだ空です<br><span style="font-size:12px;color:var(--ink3)">♥ か ⭐ をクリックして保存しよう</span></div></div>`;
+function renderShelf(){
+  document.getElementById('sbadge').textContent=shelf.length;
+  const body=document.getElementById('modal-body');
+  if(!shelf.length){
+    body.innerHTML=`<div class="m-empty"><div style="font-size:44px;margin-bottom:10px">📭</div><div style="font-size:14px;font-weight:600;color:var(--ink2)">本棚がまだ空です</div><div style="font-size:12px;color:var(--ink3);margin-top:4px">♥ か ⭐ をクリックして保存しよう</div></div>`;
     return;
   }
-  body.innerHTML = '';
-  const grid = document.createElement('div');
-  grid.className = 'shelf-grid';
-  shelf.forEach(b => {
-    const resolved = coverResolved[b.id];
-    const si = document.createElement('div');
-    si.className = 'si';
-    const imgHtml = (resolved && resolved !== 'fail' && resolved !== 'loading')
-      ? `<img src="${resolved}" alt="${b.title}" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.outerHTML='<span style=font-size:32px>${b.emoji}</span>'">`
-      : `<span style="font-size:32px">${b.emoji}</span>`;
-    si.innerHTML = `
+  body.innerHTML='';
+  const grid=document.createElement('div');
+  grid.className='shelf-grid';
+  shelf.forEach(b=>{
+    const res=resolved[b.id];
+    const si=document.createElement('div');si.className='si';
+    const imgHtml=(res&&res!=='fail'&&res!=='loading')
+      ?`<img src="${res}" alt="${b.title}" style="max-width:100%;max-height:100%;object-fit:contain;" onerror="this.outerHTML='<span style=font-size:32px>${b.emoji}</span>'">`
+      :`<span style="font-size:32px">${b.emoji}</span>`;
+    si.innerHTML=`
       <div class="si-cover" style="background:${b.bg}">${imgHtml}${b.type==='super'?'<div class="si-super">⭐</div>':''}</div>
       <div class="si-body"><div class="si-title">${b.title}</div><div class="si-author">${b.author}</div></div>`;
-    si.onclick = () => window.open(b.amazon,'_blank','noopener');
+    si.onclick=()=>window.open(b.amazon,'_blank','noopener');
     grid.appendChild(si);
   });
   body.appendChild(grid);
 }
 
-/* ══ keyboard ══ */
-document.addEventListener('keydown', e => {
-  if (document.getElementById('overlay').classList.contains('open')) {
-    if (e.key==='Escape') closeShelf(); return;
-  }
-  if (e.key==='ArrowLeft'||e.key==='x'||e.key==='X') vote('pass');
-  if (e.key==='ArrowRight'||e.key==='l'||e.key==='L') vote('like');
-  if (e.key==='ArrowUp'||e.key==='s'||e.key==='S') vote('super');
-  if (e.key==='z'||e.key==='Z') undo();
+/* ── keyboard ── */
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('overlay').classList.contains('open')){if(e.key==='Escape')closeShelf();return;}
+  if(e.key==='ArrowLeft'||e.key==='x'||e.key==='X')vote('pass');
+  if(e.key==='ArrowRight'||e.key==='l'||e.key==='L')vote('like');
+  if(e.key==='ArrowUp'||e.key==='s'||e.key==='S')vote('super');
+  if(e.key==='z'||e.key==='Z')undo();
 });
 
-/* ══ toast / fx ══ */
-let tTimer;
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('on'),2100);}
+/* ── toast/fly ── */
+let tT;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2100);}
 function showFly(icon,color){const el=document.createElement('div');el.className='fly';el.textContent=icon;el.style.cssText=`left:${window.innerWidth/2-14}px;top:${window.innerHeight*.5}px;color:${color};`;document.body.appendChild(el);setTimeout(()=>el.remove(),700);}
 
-/* ══ boot ══ */
-BOOKS.slice(0,3).forEach(loadCoverWaterfall);
-setTimeout(()=>BOOKS.slice(3).forEach(loadCoverWaterfall),800);
+/* ── boot ── */
 render();
 </script>
 </body>
